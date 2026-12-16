@@ -1,8 +1,28 @@
-# The NorthStar Skill Foundry
+# NorthStar AI Foundry
 
-**Claude Code skills that interview your team before writing a line.**
+**What could your team build if they had the time?**
 
-## The master skill: /northstar
+Start with a service you would like to offer. Pick one task that gets in the way. Work out which parts a checklist could cover, what AI might draft and when a colleague needs to decide.
+
+[Open the browser planner](https://northstaranalytics.co.uk/skill-foundry) · [Read a fictional example](examples/evening-workshops.md) · [Inspect the skill](skills/plan-ai-workflow/SKILL.md)
+
+## Try one decision
+
+A group asks for an evening pottery class. What changes if they want to stay past closing? Give your assistant the following fictional scenario.
+
+```text
+We want to offer evening classes. Our tutors need an afternoon to plan them.
+We spend that time drafting replies to booking requests. Only a tutor can
+agree a later finish. Help us try a better way and check who gets extra work.
+```
+
+Copy [plan-ai-workflow](skills/plan-ai-workflow) into your project’s `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. Start with `$plan-ai-workflow` in Codex or `/plan-ai-workflow` in Claude Code and add the scenario. Use invented details and role names.
+
+Expect a proposed workflow, a decision owner, an exception and a way to check whether the team benefits. For a fixed rule, a checklist may be enough. The [example](examples/evening-workshops.md) includes a counterexample to test.
+
+## Analytics skills for Claude Code
+
+### The master skill /northstar
 
 [`northstar`](skills/northstar/SKILL.md) is the whole method as one skill: a forward-deployed analytics consultant that lands in your repo without a brief, senses the environment, forms a hypothesis, drafts a plan it can defend, executes in small visible loops, fixes root causes instead of symptoms, documents everything recurring, and hands over cleanly. It covers how to read a codebase, how to talk to stakeholders and executives, what to do when there is no data platform at all, how to handle funnels and marketing data, how to serve many teams at once without drowning, and when to build a script versus a doc versus nothing.
 
@@ -14,15 +34,11 @@ Give it a problem area:
 
 It makes its own plan. When the problem matches a specialised shape, it delegates to the sub-skills below — but each sub-skill also works standalone.
 
-This is the method I sell. It is here, free, because I am confident enough in it to let you run it before you ever talk to me: if the skill makes your team faster, the version with me embedded in your workflows is the upgrade, not the product.
-
 ## The builders
 
 Most Claude Code skills are generic. They know nothing about your dbt models, your naming conventions, your review process, or the Slack channel where analysts report broken charts. So they produce generic output, and your analysts quietly stop using them.
 
 These skills are different. They are **skill builders**: each one inspects your repository, asks your team a short set of questions — the questions a consultant asks in the first week of an engagement — and then writes a custom skill calibrated to *your* stack. They are tool-agnostic by design: the builder detects what it can, asks about your source and target tools and what access Claude Code has (MCP servers, APIs, exports), and grows the skill from the answers. The output is versioned in your repo and maintained like any other code.
-
-They exist because I have spent a decade embedded in analytics teams — running BI migrations, auditing dashboard estates, training hundreds of analysts, and answering the support channel myself. Every builder encodes a lesson that cost something to learn. The original skills my clients' analysts run daily started exactly like this: with questions, not code.
 
 | Builder | Generates | The lesson it encodes |
 |---|---|---|
@@ -89,10 +105,6 @@ Then, inside Claude Code:
 /northstar <your problem area>
 ```
 
-## What these are not
+## Working together
 
-These builders produce a competent starting point — the skill your team should have had on day one. They do not replace the engagement work: shadowing analysts to find where the hours actually go, training every analyst until they ship something real, and the train-the-trainer programme that keeps adoption spreading after I leave.
-
-If the generated skill makes your team faster, imagine the version built after two weeks inside your workflows.
-
-**NorthStar Analytics** — [northstaranalytics.co.uk](https://northstaranalytics.co.uk) · AI Enablement for Analytics Teams
+[AI Workflow & Adoption](https://northstaranalytics.co.uk/ai-enablement) explains how I work with teams to design workflows, review exceptions and check adoption.
