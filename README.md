@@ -8,13 +8,19 @@ These are free skills that help a team keep what it learns: as plain text files,
 
 ## Start here, whatever your team does
 
-You do not need to write code to use these three. Each one asks questions and needs no access to your systems.
+You do not need to write code to use these five. The first three ask questions and need no access to your systems. The last two read only the records and files you give them.
+
+Start with `keep-the-correction` the next time somebody fixes an AI answer. After a few weeks, `find-what-repeats` shows what you missed. Every few months, `check-what-we-keep` shows what still helps and what to remove.
 
 | Skill | Use it when | What you get | Tested |
 |---|---|---|---|
-| [`keep-the-correction`](skills/keep-the-correction/SKILL.md) | Somebody has just fixed an AI answer | A rule with a reason, an exception, an owner and three test cases. Or a clear "this is not worth a rule" | [5 cases](skills/keep-the-correction/tests/cases.md) |
+| [`keep-the-correction`](skills/keep-the-correction/SKILL.md) | Somebody has just fixed an AI answer | A rule with a reason, an exception, an owner and three test cases. Or a clear "this is not worth a rule" | [6 cases](skills/keep-the-correction/tests/cases.md) |
 | [`plan-ai-workflow`](skills/plan-ai-workflow/SKILL.md) | You want to try AI on one recurring task | A one-page plan: the owner, what AI prepares, who checks it, test cases and a way back | [5 cases](skills/plan-ai-workflow/tests/cases.md) |
 | [`read-closed-requests`](skills/read-closed-requests/SKILL.md) | You are about to hire, buy a tool or build more | A count of how your last requests really ended | [3 cases](skills/read-closed-requests/tests/cases.md) |
+| [`find-what-repeats`](skills/find-what-repeats/SKILL.md) | You have a few weeks of AI chats and the same corrections keep coming back | At most three proposals, each with dates, quotes and the smallest fix that could work | [5 cases](skills/find-what-repeats/tests/cases.md) |
+| [`check-what-we-keep`](skills/check-what-we-keep/SKILL.md) | You have rules and skills and nobody knows which ones still help | Each one tested with and without, a proposal to keep, fix or remove it, and one page for colleagues | [5 cases](skills/check-what-we-keep/tests/cases.md) |
+
+Some of the case files also show what the assistant did without the skill. Sometimes it did just as well, and the file says so.
 
 ### Try it in two minutes
 

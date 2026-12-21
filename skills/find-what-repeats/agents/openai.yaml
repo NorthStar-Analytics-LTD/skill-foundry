@@ -1,0 +1,4 @@
+interface:
+  display_name: "Find what repeats"
+  short_description: "Find the corrections and jobs your team keeps repeating"
+  default_prompt: "Use $find-what-repeats. I have a record of our past AI work and want to know what we keep correcting."

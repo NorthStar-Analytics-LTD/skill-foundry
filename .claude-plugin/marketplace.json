@@ -9,7 +9,7 @@
     {
       "name": "skill-foundry",
       "source": "./",
-      "description": "Help your team keep what it teaches AI: turn corrections into tested rules with an owner, plan one recurring task with an owner and a check, and read how past requests ended. Includes 12 skill builders for data and BI teams."
+      "description": "Help your team keep what it teaches AI: turn corrections into tested rules with an owner, plan one recurring task with an owner and a check, read how past requests ended, find what keeps repeating and check which rules still help. Includes 12 skill builders for data and BI teams."
     }
   ]
 }

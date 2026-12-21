@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.2.0, 21 December 2026
+
+**Added**
+
+- `find-what-repeats`: read an agreed record, find what comes back on different days and propose at most three small fixes.
+- `check-what-we-keep`: test the rules and skills you already have, with and without them, count the cost of a finished job and remove what does not help.
+- Results without the skill, next to the results with it, for three skills.
+
+**Changed**
+
+- `keep-the-correction` looks at the existing rules first. If a rule was there and did not hold, it proposes a fixed check and not a stronger sentence.
+- `keep-the-correction` no longer says a file is saved when the assistant has no way to save it.
+
 ## 3.1.0, 21 December 2026
 
 **Changed**

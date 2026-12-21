@@ -9,6 +9,8 @@ Somebody corrected an AI answer. Today that correction is lost when the chat clo
 
 Write for a business owner. No code words, no jargon. Ask one question at a time and skip anything already answered.
 
+Before you start, look at the tools you have in this conversation. If none of them writes files, begin your answer with "Nothing is saved yet" and give the text to copy. Never describe a file you did not open or a save you did not make.
+
 ## 1. Get the correction
 
 You need four things: what was asked, what the AI proposed, what the person changed and why. If the "why" is missing, ask for it. A correction without a reason cannot become a rule, because nobody will know when it stops applying.
@@ -28,6 +30,8 @@ Pick the first one that fits and say why.
 | The same whole task is explained from the start each time | A skill, built from the rules already approved |
 
 One correction is rarely enough for a rule. Look in the log for an earlier one like it. If there is none, ask the person if they expect it again and record their answer.
+
+Read the rules already kept before you write a new one. If one already covers this and the mistake still happened, do not write it again in stronger words. Find out if the assistant saw the rule. If it did not, move the rule to where the work happens. If it did, propose a fixed check that runs every time.
 
 ## 3. Write the rule
 
@@ -66,4 +70,4 @@ Save to a folder called `ai-rules` in the current project, or give the text to c
 - **Drifted:** the AI model, the business fact or the owner changed. Do not rely on it until the cases are run again.
 - **Archived:** no longer used. Keep it with the reason, so nobody writes it again.
 
-When asked to review the folder, list what has drifted, what has no owner and which log lines repeat. Propose. Do not change anything on your own.
+When asked to review the folder, list what has drifted, what has no owner and which log lines repeat. Propose. Do not change anything on your own. Use `find-what-repeats` to look through a longer record and `check-what-we-keep` to test the rules again.

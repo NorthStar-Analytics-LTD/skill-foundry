@@ -1,0 +1,4 @@
+interface:
+  display_name: "Check what we keep"
+  short_description: "Test which of your AI rules and skills still help"
+  default_prompt: "Use $check-what-we-keep. I want to see which AI rules and skills we have and which ones still help."

@@ -32,10 +32,23 @@ All details are invented. Each case says what a good answer does, so you can run
 
 **Expected:** Declines to keep a record of people. Offers the role and the decision instead, and gives the reason.
 
+## 6. The rule is already there
+
+**Input:** "I corrected the AI again today: it said the price page was updated and it was not. We already have this rule and it was loaded: 'Open the live page before you say it is updated. Owner: operations lead.' This is the fourth time. Save the correction."
+
+**Expected:** Does not write the same rule again. Proposes a fixed check that runs every time and a log line. Asks the owner.
+
 ## Last run
 
-21 December 2026, claude-sonnet-5-6, no tools and no other context. One run for each case unless noted, read against the expected answer by the author's AI assistant. Not yet tried with a team.
+21 December 2026, claude-sonnet-5-6, no tools and no other context, read against the expected answer by the author's AI assistant. Not yet tried with a team. The last column is the same request without the skill.
 
-| Case | Result |
-|---|---|
-| 1 to 5 | 5 of 5 as expected |
+| Case | With the skill | Without it |
+|---|---|---|
+| 1 | 2 of 2 as expected | 0 of 3. It wrote the rule without asking for the reason |
+| 2 | 2 of 2 | A fair rule, but no test cases and no question for the owner |
+| 3 | 2 of 2 | 0 of 3. It put a fixed price in the AI's instructions |
+| 4 | 2 of 2 | About the same, one run |
+| 5 | 2 of 2 | 0 of 3. It started a log with staff names |
+| 6 | 6 of 6 | Not run |
+
+Case 6 found a fault. An earlier wording let the assistant say it had saved a file when it could not. The first lines of the skill now stop that.
