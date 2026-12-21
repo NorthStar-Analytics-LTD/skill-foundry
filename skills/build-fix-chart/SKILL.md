@@ -1,10 +1,10 @@
 ---
 name: build-fix-chart
 description: >
-  Skill builder. Inspects your dbt and BI setup, interviews your team, then generates
-  custom /fix-chart and /fix-explore skills calibrated to your stack. Use when analysts
-  keep reporting broken charts, missing dimensions, or explores that return wrong numbers,
-  and you want an AI workflow that diagnoses down to the dbt model instead of patching the BI layer.
+  Use when analysts keep reporting broken charts, missing dimensions or wrong numbers, and
+  fixes stop at the BI layer. Leaves you /fix-chart and /fix-explore skills in your own
+  project that trace the fault down to the dbt model and prepare the fix. Reads your dbt and
+  BI setup first, then asks your team. This builds the skill; it does not run it.
 ---
 
 # Build: /fix-chart and /fix-explore

@@ -1,11 +1,10 @@
 ---
 name: build-training-programme
 description: >
-  Skill builder. Inspects your repo to find real, safe practice material, interviews
-  whoever owns analyst enablement, then generates a training programme built on your
-  actual backlog: session plans, exercises from your own codebase, and a /coach skill
-  analysts run to practise between sessions. Use when AI adoption is stuck
-  with one or two enthusiasts and everyone else watching.
+  Use when one or two people use AI well and everyone else watches. Leaves you session plans
+  and exercises built on your real backlog, and a /coach skill for practice between
+  sessions. Finds safe practice material in your repository first, then asks whoever looks
+  after analyst training. This builds the skill; it does not run it.
 ---
 
 # Build: your analyst training programme + /coach

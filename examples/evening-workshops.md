@@ -4,7 +4,7 @@ Fictional example for a team discussion. No live bookings or customer details ar
 
 The tutors want an afternoon to prepare a beginners’ class. The bookings lead currently asks them to check every reply. The team agrees on a timetable, a short description of each session and the one detail that needs a tutor’s judgement.
 
-**Proposed experiment.** Draft replies using only the published timetable and course descriptions. The bookings lead checks every draft and sends the reply. Tutors decide whether to extend a session.
+**Proposed first step.** Draft replies using only the published timetable and course descriptions. The bookings lead checks every draft and sends the reply. Tutors decide whether to extend a session.
 
 | Invented request | Expected action |
 | --- | --- |

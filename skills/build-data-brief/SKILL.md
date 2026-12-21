@@ -1,12 +1,11 @@
 ---
 name: build-data-brief
 description: >
-  Skill builder. Maps how data requests reach your team today, interviews whoever
-  triages them, then generates a custom /data-brief skill that turns a vague business
-  request into a decision-shaped brief before any analyst touches it: the decision it
-  serves, the deadline, the owner, the definitions involved. Use when requests arrive
-  as "can you pull some numbers" and half the team's time goes to clarifying instead
-  of answering.
+  Use when requests arrive as "can you pull some numbers" and half the data team's time goes
+  on finding out what was meant. Leaves you a /data-brief skill in your own project that
+  turns a vague request into a short brief before an analyst starts: the decision it serves,
+  the deadline, the owner and the definitions involved. Looks at how requests reach you
+  today, then asks whoever sorts them. This builds the skill; it does not run it.
 ---
 
 # Build: /data-brief

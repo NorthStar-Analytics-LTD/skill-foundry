@@ -1,4 +1,4 @@
 interface:
   display_name: "Plan an AI workflow"
-  short_description: "Explore a growth idea and test where AI could help"
-  default_prompt: "Use $plan-ai-workflow to help our team make time for a new service. Ask me about one recurring task."
+  short_description: "Plan one recurring task with an owner, a check and a way back"
+  default_prompt: "Use $plan-ai-workflow to plan one task our team repeats every week. Ask me one question at a time."

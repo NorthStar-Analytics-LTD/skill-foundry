@@ -1,11 +1,11 @@
 ---
 name: build-support-triage
 description: >
-  Skill builder. Maps your support channel, routing structure and escalation paths,
-  then generates a custom /support-triage skill that acts as the first responder in
-  your analytics support channel: classifying incoming questions, attempting first-line
-  diagnosis, routing to the right owner and drafting the reply. Use when your data team's
-  best people spend their days as a service desk.
+  Use when the data team's best people spend their days as a service desk. Leaves you a
+  /support-triage skill in your own project that sorts incoming questions, tries a first
+  diagnosis, routes to the right owner and drafts the reply. Looks at your support channel
+  and escalation paths first, then asks how they really work. This builds the skill; it does
+  not run it.
 ---
 
 # Build: /support-triage

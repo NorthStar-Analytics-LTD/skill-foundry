@@ -1,11 +1,11 @@
 ---
 name: build-board-pack
 description: >
-  Skill builder. Finds your governed metrics and your existing deck structure, interviews
-  whoever owns the leadership meeting, then generates a custom /board-pack skill that
-  assembles the recurring board, exec or weekly business review pack from governed definitions only:
-  numbers, movements and commentary in your house style. Use when the monthly pack takes
-  days of analyst time, or when the meeting starts with "which number is right?"
+  Use when the monthly board, exec or weekly review pack takes days, or the meeting opens
+  with "which number is right?". Leaves you a /board-pack skill in your own project that
+  assembles the pack from agreed definitions only: numbers, movements and commentary in your
+  house style. Finds your governed metrics and current deck first, then asks whoever owns
+  the meeting. This builds the skill; it does not run it.
 ---
 
 # Build: /board-pack

@@ -1,11 +1,11 @@
 ---
 name: build-knowledge-base
 description: >
-  Skill builder. Inspects your dbt project, BI config and existing docs, interviews
-  whoever answers analysts' questions all day, then generates a knowledge base structure
-  plus a /write-doc skill that documents models, dashboards and metrics in your format
-  and keeps the docs from going stale. Use when the same questions keep hitting the
-  data team's Slack channel and the wiki answers none of them.
+  Use when the same questions keep reaching the data team and the wiki answers none of them.
+  Leaves you a knowledge base structure and a /write-doc skill in your own project that
+  documents models, dashboards and metrics in your format and notices when a page goes
+  stale. Reads your dbt project, BI config and docs first, then asks whoever answers those
+  questions all day. This builds the skill; it does not run it.
 ---
 
 # Build: your knowledge base + /write-doc

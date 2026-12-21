@@ -1,11 +1,11 @@
 ---
 name: build-publish-check
 description: >
-  Skill builder. Inspects your BI conventions and governance artefacts, interviews whoever
-  answers for data quality, then generates a custom /publish-check skill: a gate every
-  dashboard must pass before it counts as published. Use when your estate keeps regrowing
-  after every clean-up, when dashboards ship without owners, or when self-serve is failing
-  because nobody trusts what they find.
+  Use when dashboards go out without an owner, the estate grows back after every clean-up,
+  or people do not trust what they find. Leaves you a /publish-check skill in your own
+  project: the check a dashboard passes before it counts as published. Reads your BI
+  conventions first, then asks whoever answers for data quality. This builds the skill; it
+  does not run it.
 ---
 
 # Build: /publish-check

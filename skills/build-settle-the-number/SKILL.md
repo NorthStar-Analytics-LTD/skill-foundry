@@ -1,11 +1,11 @@
 ---
 name: build-settle-the-number
 description: >
-  Skill builder. Inspects your dbt models and semantic layer, interviews the people who
-  argue about numbers, then generates a custom /settle-the-number skill that traces two
-  conflicting figures to their root cause and explains it in language a CFO accepts.
-  Use when board meetings stall on "which number is right?" and every month someone
-  re-litigates the definition of revenue, active users, or margin.
+  Use when two reports show different figures for the same thing and the meeting stalls on
+  revenue, active users or margin. Leaves you a /settle-the-number skill in your own project
+  that traces both figures to the line where they part and explains it in words a finance
+  lead can use. Reads your dbt models and semantic layer first, then asks the people who
+  disagree. This builds the skill; it does not run it.
 ---
 
 # Build: /settle-the-number

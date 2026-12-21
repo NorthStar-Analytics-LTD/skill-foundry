@@ -1,12 +1,11 @@
 ---
 name: build-migrate-chart
 description: >
-  Skill builder. Tool-agnostic: works for any BI-to-BI migration (Looker to Lightdash,
-  Tableau to Power BI, Metabase to anything). Detects what it can from your repositories,
-  asks which tools you are moving between and what access your assistant has (MCP servers,
-  APIs, exports), then generates a custom /migrate-chart skill built around your exact
-  source, target and conventions. Use when analysts should migrate their own reports
-  instead of queueing for the data team.
+  Use when you are moving from one BI tool to another (Looker to Lightdash, Tableau to Power
+  BI, Metabase to anything) and reports queue behind the data team. Leaves you a
+  /migrate-chart skill in your own project that analysts can use to move their own reports,
+  following your source, target and conventions. Reads your repositories first, then asks
+  which tools and what access your assistant has. This builds the skill; it does not run it.
 ---
 
 # Build: /migrate-chart

@@ -1,4 +1,4 @@
-# NorthStar AI Foundry
+# NorthStar Skill Foundry
 
 **Don't just use AI. Turn it into an asset.**
 
@@ -13,7 +13,7 @@ You do not need to write code to use these three. Each one asks questions and ne
 | Skill | Use it when | What you get | Tested |
 |---|---|---|---|
 | [`keep-the-correction`](skills/keep-the-correction/SKILL.md) | Somebody has just fixed an AI answer | A rule with a reason, an exception, an owner and three test cases. Or a clear "this is not worth a rule" | [5 cases](skills/keep-the-correction/tests/cases.md) |
-| [`plan-ai-workflow`](skills/plan-ai-workflow/SKILL.md) | You want to try AI on one recurring task | A small experiment, who decides what, and a way to go back | [3 cases](skills/plan-ai-workflow/tests/cases.md) |
+| [`plan-ai-workflow`](skills/plan-ai-workflow/SKILL.md) | You want to try AI on one recurring task | A one-page plan: the owner, what AI prepares, who checks it, test cases and a way back | [5 cases](skills/plan-ai-workflow/tests/cases.md) |
 | [`read-closed-requests`](skills/read-closed-requests/SKILL.md) | You are about to hire, buy a tool or build more | A count of how your last requests really ended | [3 cases](skills/read-closed-requests/tests/cases.md) |
 
 ### Try it in two minutes

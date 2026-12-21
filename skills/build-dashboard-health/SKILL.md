@@ -1,12 +1,12 @@
 ---
 name: build-dashboard-health
 description: >
-  Skill builder. Maps your estate's lifecycle metadata and access paths, interviews
-  whoever owns governance, then generates a custom /health-check skill that runs the
-  ongoing dashboard lifecycle loop: detecting drift, proposing stage transitions
-  (Draft / Verified / Drifted / Archived) and drafting owner notifications. Use after
-  a clean-up, to stop the estate rotting back; /dashboard-triage is the one-off audit,
-  this is the loop that keeps its result.
+  Use when a dashboard clean-up is done and the estate starts to rot again. Leaves you a
+  /health-check skill in your own project that notices drift, proposes the next stage for
+  each dashboard (Draft, Verified, Drifted, Archived) and drafts the note to its owner.
+  Reads your metadata first, then asks whoever owns governance. For the one-off audit use
+  /dashboard-triage; this is the loop that keeps its result. This builds the skill; it does
+  not run it.
 ---
 
 # Build: /health-check

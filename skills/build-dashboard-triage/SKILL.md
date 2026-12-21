@@ -1,10 +1,11 @@
 ---
 name: build-dashboard-triage
 description: >
-  Skill builder. Inspects your BI estate metadata, interviews whoever owns governance,
-  then generates a custom /dashboard-triage skill that issues KEEP / MIGRATE / ARCHIVE
-  verdicts with evidence. Use when dashboard sprawl has made self-serve impossible,
-  before a migration, or when nobody can say which dashboards actually matter.
+  Use when there are too many dashboards and nobody can say which ones matter, often just
+  before a migration. Leaves you a /dashboard-triage skill in your own project that gives
+  each dashboard a verdict, KEEP, MIGRATE or ARCHIVE, with the evidence. Reads your BI
+  metadata first, then asks whoever owns governance. This builds the skill; it does not run
+  it.
 ---
 
 # Build: /dashboard-triage

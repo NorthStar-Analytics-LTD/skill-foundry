@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.1.0, 21 December 2026
+
+**Changed**
+
+- `plan-ai-workflow` now plans one recurring task and leaves a one-page plan: the owner, what AI prepares, who checks it, test cases and a way back. It used to start from a growth idea.
+- The twelve builder descriptions say when to use them and what stays in your project.
+- The repository uses one name, Skill Foundry.
+
+**Added**
+
+- Two test cases for `plan-ai-workflow`: a request that is too broad, and an assistant with access to everything.
+
 ## 3.0.0, 21 December 2026
 
 **Added**

@@ -1,12 +1,11 @@
 ---
 name: build-dbt-model
 description: >
-  Skill builder. Reads your existing dbt models to extract the company's actual best
-  practices (naming, layering, tests, materialisations, SQL style) then interviews
-  your team about the rules the code cannot show, and generates a custom /new-model
-  skill that scaffolds dbt models indistinguishable from your best existing ones.
-  Use when new models keep failing review for convention reasons, or when every
-  analyst writes dbt in their own dialect.
+  Use when new dbt models keep failing review for convention reasons, or every analyst
+  writes dbt in their own dialect. Leaves you a /new-model skill in your own project that
+  writes models the way your best existing ones are written: naming, layering, tests,
+  materialisations and SQL style. Reads your models first, then asks the team about the
+  rules the code cannot show. This builds the skill; it does not run it.
 ---
 
 # Build: /new-model
