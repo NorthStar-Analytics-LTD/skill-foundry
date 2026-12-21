@@ -1,0 +1,4 @@
+interface:
+  display_name: "Read closed requests"
+  short_description: "Check how recent requests really ended"
+  default_prompt: "Use $read-closed-requests to help me look at our last closed requests and see how they ended."

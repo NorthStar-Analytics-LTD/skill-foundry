@@ -1,110 +1,101 @@
 # NorthStar AI Foundry
 
-**What could your team build if they had the time?**
+**Don't just use AI. Turn it into an asset.**
 
-Start with a service you would like to offer. Pick one task that gets in the way. Work out which parts a checklist could cover, what AI might draft and when a colleague needs to decide.
+Your team corrects AI every day. The price was wrong, the tone was wrong, that supplier is a special case. Then the chat closes and the correction is gone. Next week somebody types it again.
 
-[Open the browser planner](https://northstaranalytics.co.uk/skill-foundry) · [Read a fictional example](examples/evening-workshops.md) · [Inspect the skill](skills/plan-ai-workflow/SKILL.md)
+These are free skills that help a team keep what it learns: as plain text files, in your own project, with an owner and a few test cases. You can read every line before you use it. They work with Claude Code, Codex and other assistants that support the open Agent Skills format.
 
-## Try one decision
+## Start here, whatever your team does
 
-A group asks for an evening pottery class. What changes if they want to stay past closing? Give your assistant the following fictional scenario.
+You do not need to write code to use these three. Each one asks questions and needs no access to your systems.
+
+| Skill | Use it when | What you get | Tested |
+|---|---|---|---|
+| [`keep-the-correction`](skills/keep-the-correction/SKILL.md) | Somebody has just fixed an AI answer | A rule with a reason, an exception, an owner and three test cases. Or a clear "this is not worth a rule" | [5 cases](skills/keep-the-correction/tests/cases.md) |
+| [`plan-ai-workflow`](skills/plan-ai-workflow/SKILL.md) | You want to try AI on one recurring task | A small experiment, who decides what, and a way to go back | [3 cases](skills/plan-ai-workflow/tests/cases.md) |
+| [`read-closed-requests`](skills/read-closed-requests/SKILL.md) | You are about to hire, buy a tool or build more | A count of how your last requests really ended | [3 cases](skills/read-closed-requests/tests/cases.md) |
+
+### Try it in two minutes
+
+Install the plugin (below), then paste this. The details are invented.
 
 ```text
-We want to offer evening classes. Our tutors need an afternoon to plan them.
-We spend that time drafting replies to booking requests. Only a tutor can
-agree a later finish. Help us try a better way and check who gets extra work.
+/keep-the-correction The AI wanted to pause the ad for our starter kit because
+the first sale loses money. I kept it, because most people who buy the starter
+kit buy the full size within two months. This comes up every week. It does not
+apply when the full size is out of stock. The marketing lead owns this.
 ```
 
-Copy [plan-ai-workflow](skills/plan-ai-workflow) into your project’s `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. Start with `$plan-ai-workflow` in Codex or `/plan-ai-workflow` in Claude Code and add the scenario. Use invented details and role names.
+You should get a short draft rule, three cases to test it and a question: do you approve? Nothing becomes a rule until a person says yes.
 
-Expect a proposed workflow, a decision owner, an exception and a way to check whether the team benefits. For a fixed rule, a checklist may be enough. The [example](examples/evening-workshops.md) includes a counterexample to test.
+There is also a longer [fictional example](examples/evening-workshops.md) for `plan-ai-workflow`.
 
-## Analytics skills for Claude Code
+## For data and BI teams
 
-### The master skill /northstar
+[`northstar`](skills/northstar/SKILL.md) works through an analytics problem from first look to handover: a reporting estate nobody trusts, a migration, a team buried in requests. It has [3 test cases](skills/northstar/tests/cases.md).
 
-[`northstar`](skills/northstar/SKILL.md) is the whole method as one skill: a forward-deployed analytics consultant that lands in your repo without a brief, senses the environment, forms a hypothesis, drafts a plan it can defend, executes in small visible loops, fixes root causes instead of symptoms, documents everything recurring, and hands over cleanly. It covers how to read a codebase, how to talk to stakeholders and executives, what to do when there is no data platform at all, how to handle funnels and marketing data, how to serve many teams at once without drowning, and when to build a script versus a doc versus nothing.
-
-Give it a problem area:
-
-```
+```text
 /northstar our reporting estate is a mess and nobody trusts the numbers
 ```
 
-It makes its own plan. When the problem matches a specialised shape, it delegates to the sub-skills below — but each sub-skill also works standalone.
+The twelve builders write a skill for your own stack. A generic skill does not know your naming, your review rules or who may merge to the finance models. A builder reads your repository, asks what the code cannot tell it, and writes the skill from your answers.
 
-## The builders
+| Builder | The skill it writes for you |
+|---|---|
+| [`build-fix-chart`](skills/build-fix-chart/SKILL.md) | Find why a chart broke, down to the dbt model, and prepare the fix |
+| [`build-migrate-chart`](skills/build-migrate-chart/SKILL.md) | Move reports from one BI tool to another, following your conventions |
+| [`build-dashboard-triage`](skills/build-dashboard-triage/SKILL.md) | Keep, migrate or archive, with the evidence for each decision |
+| [`build-dashboard-health`](skills/build-dashboard-health/SKILL.md) | Notice when a dashboard drifts and tell its owner |
+| [`build-publish-check`](skills/build-publish-check/SKILL.md) | Check a dashboard before it is shared |
+| [`build-dbt-model`](skills/build-dbt-model/SKILL.md) | Add a dbt model in your style, after checking it does not already exist |
+| [`build-settle-the-number`](skills/build-settle-the-number/SKILL.md) | Trace two numbers to the line where they part |
+| [`build-data-brief`](skills/build-data-brief/SKILL.md) | Turn a vague request into the decision behind it |
+| [`build-support-triage`](skills/build-support-triage/SKILL.md) | Sort and route the questions in your support channel |
+| [`build-knowledge-base`](skills/build-knowledge-base/SKILL.md) | Write documentation and notice when it goes stale |
+| [`build-board-pack`](skills/build-board-pack/SKILL.md) | Assemble the leadership pack from agreed definitions only |
+| [`build-training-programme`](skills/build-training-programme/SKILL.md) | Plan training around your real backlog |
 
-Most Claude Code skills are generic. They know nothing about your dbt models, your naming conventions, your review process, or the Slack channel where analysts report broken charts. So they produce generic output, and your analysts quietly stop using them.
+**The builders are drafts.** They have no recorded test run in this repository, because their output depends on your stack. Each one now writes test cases with the skill it creates. Run those before anyone relies on it.
 
-These skills are different. They are **skill builders**: each one inspects your repository, asks your team a short set of questions — the questions a consultant asks in the first week of an engagement — and then writes a custom skill calibrated to *your* stack. They are tool-agnostic by design: the builder detects what it can, asks about your source and target tools and what access Claude Code has (MCP servers, APIs, exports), and grows the skill from the answers. The output is versioned in your repo and maintained like any other code.
+### What a builder does
 
-| Builder | Generates | The lesson it encodes |
-|---|---|---|
-| [`build-fix-chart`](skills/build-fix-chart/SKILL.md) | `/fix-chart` and `/fix-explore` — diagnose a broken chart down to the dbt model and open the PR | When a chart breaks, the dashboard is usually innocent — the problem is further down |
-| [`build-migrate-chart`](skills/build-migrate-chart/SKILL.md) | `/migrate-chart` — convert reports between any BI pair (Looker→Lightdash, Tableau→Power BI, …), matching your conventions and using whatever access you have (MCP, API, exports) | Tool-side SQL, fanout and parallel editing are where migrations die |
-| [`build-dashboard-triage`](skills/build-dashboard-triage/SKILL.md) | `/dashboard-triage` — KEEP / MIGRATE / ARCHIVE verdicts with evidence | Nobody misses dashboards they can't name |
-| [`build-dbt-model`](skills/build-dbt-model/SKILL.md) | `/new-model` — scaffold dbt models indistinguishable from your best existing ones, after checking one doesn't already exist | The cheapest model is the one you don't build |
-| [`build-settle-the-number`](skills/build-settle-the-number/SKILL.md) | `/settle-the-number` — trace two conflicting numbers to the exact line where their definitions diverge, verdict in language a CFO accepts | Two numbers that disagree are answering two different questions |
-| [`build-publish-check`](skills/build-publish-check/SKILL.md) | `/publish-check` — a governance gate a dashboard must pass before it counts as "published" | Every clean-up regrows unless a gate holds the boundary |
-| [`build-training-programme`](skills/build-training-programme/SKILL.md) | A session-by-session curriculum built on your real backlog, plus `/coach` — a practice skill for the gaps between sessions | Analysts learn by shipping, not by watching |
-| [`build-knowledge-base`](skills/build-knowledge-base/SKILL.md) | A demand-driven knowledge base structure, plus `/write-doc` — documentation welded to the code, with a staleness check | A doc that has drifted from the code answers confidently and wrongly |
-| [`build-support-triage`](skills/build-support-triage/SKILL.md) | `/support-triage` — first responder for your analytics support channel: classify, diagnose, route, escalate | Most support messages are one of five shapes, and the shape determines the route |
-| [`build-board-pack`](skills/build-board-pack/SKILL.md) | `/board-pack` — assemble the recurring board/exec pack from governed metrics only, commentary in your house style | No number enters the pack unless it traces to a governed definition |
-| [`build-dashboard-health`](skills/build-dashboard-health/SKILL.md) | `/health-check` — the ongoing lifecycle loop: drift detection, Draft/Verified/Drifted/Archived transitions, badge automation | The audit is an event; rot is a process |
-| [`build-data-brief`](skills/build-data-brief/SKILL.md) | `/data-brief` — turn a vague business request into a decision-shaped brief before an analyst touches it | The requested dashboard is a guess at a solution; the job is the problem behind it |
+1. **Inspect.** Reads the repository first and never asks what the code already answers.
+2. **Interview.** Asks a short set of questions, one at a time.
+3. **Generate.** Writes the skill into your project, for your normal review.
+4. **Test.** Writes the expected answers first, then runs the cases.
+5. **Learn.** A correction becomes a new test case and a proposed change. The owner decides.
 
-## How a builder works
+## Four words for the state of a skill
 
-Every builder follows the same four-phase protocol:
+- **Draft:** written, not yet approved.
+- **Verified:** passed its cases and its owner said yes.
+- **Drifted:** the AI model, the facts or the owner changed. Run the cases again before relying on it.
+- **Archived:** no longer used, kept with the reason.
 
-1. **Inspect.** It reads your repository first — dbt `dbt_project.yml`, BI tool artefacts, model naming patterns, CI setup, existing MCP and API access. It never asks a question the code can already answer.
-2. **Interview.** It asks 5–8 questions. Not "what is your BI tool" — it already knows. Questions like *"When a chart breaks, which Slack channel hears about it first?"* and *"Who is allowed to merge to the dbt repo that feeds Finance dashboards?"* The questions encode ten years of scar tissue.
-3. **Generate.** It writes a complete `SKILL.md` into your `.claude/skills/`, encoding your answers as hard rules — your naming conventions, your review gates, your escalation paths. The generated skill passes your code review because it was built from your standards.
-4. **Learn.** Every generated skill ships with a fourth phase built in: when it hits a case its rules do not cover, it stops and asks a human instead of guessing — then proposes a PR to its own SKILL.md encoding what it just learned. This is how a large dashboard clean-up actually happens: a simple skill fixes the first batch, learns from what analysts correct on the next, and by the end of the estate it is catching cases the first version never could. Every analyst who runs it becomes, briefly, someone teaching it.
+A skill that was right in spring can be wrong in autumn without a single line changing. That is why the test cases travel with it.
 
-## They work as a system
+## Install
 
-The generated skills know about each other. `/support-triage` delegates a broken-chart message to `/fix-chart` and a "numbers don't match" message to `/settle-the-number`. `/publish-check` gates the estate's entrance, `/health-check` runs the lifecycle loop, `/dashboard-triage` makes the big one-off calls. `/write-doc` picks up the questions `/support-triage` sees eleven times. Install one and it works alone; install several and the support load starts going down instead of merely being absorbed.
+**Claude Code plugin**
 
-## Installation
-
-### As a Claude Code plugin (recommended)
-
-```
+```text
 /plugin marketplace add NorthStar-Analytics-LTD/skill-foundry
 /plugin install skill-foundry@northstar-analytics
 ```
 
-### Or copy the skills into your repo
+**By hand.** Copy the skill folder you want from [`skills/`](skills) into `.claude/skills/` (Claude Code) or `.agents/skills/` (Codex and others) in your project. In Codex, start a skill with `$` instead of `/`. You can also [download all of them as a zip](https://northstaranalytics.co.uk/skills/skill-foundry.zip).
 
-One command, from the root of your repo:
+Read a skill before you install it, ours included. If your team relies on one, keep a copy in your own repository so it only changes when you decide. Changes are listed in the [changelog](CHANGELOG.md).
 
-```bash
-curl -fsSL https://northstaranalytics.co.uk/skills/install.sh | sh
-```
+## What these skills do not do
 
-Or manually: download the bundle from [northstaranalytics.co.uk/skill-foundry](https://northstaranalytics.co.uk/skill-foundry) and unzip:
+- They contain no scripts and send nothing to NorthStar. Your AI provider's own terms still apply to what you paste.
+- They do not publish, spend or delete on their own. They are written to ask first, and you should still limit what your assistant can reach.
+- They do not promise a saving. Measure it yourself, including the time spent checking.
 
-```bash
-unzip skill-foundry.zip -d your-repo/.claude/skills/
-```
+## Tell me where it goes wrong
 
-Or pull a single skill:
+Open an [issue](https://github.com/NorthStar-Analytics-LTD/skill-foundry/issues) with invented details, what you expected and what you got. The useful ones become test cases.
 
-```bash
-mkdir -p .claude/skills/northstar
-curl -fsSL https://northstaranalytics.co.uk/skills/northstar.md \
-  -o .claude/skills/northstar/SKILL.md
-```
-
-Then, inside Claude Code:
-
-```
-/northstar <your problem area>
-```
-
-## Working together
-
-[AI Workflow & Adoption](https://northstaranalytics.co.uk/ai-enablement) explains how I work with teams to design workflows, review exceptions and check adoption.
+If you would like help doing this with your team, see [AI Workflow & Adoption](https://northstaranalytics.co.uk/ai-enablement). MIT licence.

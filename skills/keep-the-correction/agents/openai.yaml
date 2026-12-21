@@ -1,0 +1,4 @@
+interface:
+  display_name: "Keep the correction"
+  short_description: "Turn a correction into a rule your company keeps"
+  default_prompt: "Use $keep-the-correction. I have just corrected an AI answer and want to decide if we should keep the rule."

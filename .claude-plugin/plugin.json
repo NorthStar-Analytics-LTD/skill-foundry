@@ -1,7 +1,7 @@
 {
   "name": "skill-foundry",
-  "description": "Plan a growth experiment with your team, test the exceptions and explore 12 analytics skill builders.",
-  "version": "2.2.0",
+  "description": "Help your team keep what it teaches AI: turn corrections into tested rules with an owner, plan a small AI experiment and read how past requests ended. Includes 12 skill builders for data and BI teams.",
+  "version": "3.0.0",
   "author": {
     "name": "Northstar Analytics Ltd",
     "email": "zekeriya@northstaranalytics.co.uk",
@@ -11,12 +11,13 @@
   "repository": "https://github.com/NorthStar-Analytics-LTD/skill-foundry",
   "license": "MIT",
   "keywords": [
+    "skills",
+    "agent-skills",
+    "ai-adoption",
+    "governance",
     "analytics",
     "bi",
     "dbt",
-    "lightdash",
-    "looker",
-    "skills",
     "data"
   ]
 }

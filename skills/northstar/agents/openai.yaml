@@ -1,0 +1,4 @@
+interface:
+  display_name: "Work an analytics problem"
+  short_description: "From first look to handover on a reporting problem"
+  default_prompt: "Use $northstar. Our reports disagree and I need a plan."

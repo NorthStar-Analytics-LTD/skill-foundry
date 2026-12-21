@@ -24,34 +24,36 @@ The skill traces both numbers through the semantic layer to the dbt SQL, finds t
 > **Divergence:** `models/marts/fct_orders.sql:34` vs `models/staging/stg_web_sessions.sql:19` *(quoted side by side)*
 > **Recommendation:** these need two names. Draft dictionary entries attached.
 
-Ten minutes, evidence included, no meeting required. Your Phase 1–3 work below is what makes this output possible on *their* stack instead of a generic guess.
+Ten minutes, evidence included, no meeting required. Your Phase 1 to 3 work below is what makes this output possible on *their* stack instead of a generic guess.
 
-You are about to generate a `/settle-the-number` skill customised to this company's data stack. Complete all three phases first.
+You are about to generate a `/settle-the-number` skill customised to this company's data stack. Complete Phases 1 and 2 before you write anything.
 
-## Phase 1 — Inspect
+`<skills>` below means the folder your assistant reads: `.claude/skills` for Claude Code, `.agents/skills` for Codex and other tools that follow the open Agent Skills format.
+
+## Phase 1: Inspect
 
 1. **Map where definitions live.** In order of authority:
    - A metric dictionary or semantic-layer definitions (dbt `metrics`, Lightdash `meta` blocks, LookML measures)
    - dbt model SQL (the real definition, whatever the docs claim)
    - BI-layer custom fields and table calculations (where definitions go to fork)
    Record which of these exist and where.
-2. **Find the usual suspects.** Search the dbt project for the metrics that fork most often: revenue, active users/customers, margin, conversion. Count how many models compute something with those names. More than one is not a finding — it is the baseline condition.
+2. **Find the usual suspects.** Search the dbt project for the metrics that fork most often: revenue, active users/customers, margin, conversion. Count how many models compute something with those names. More than one is not a finding: it is the baseline condition.
 3. **Check for definition drift mechanics.** Do `schema.yml` descriptions exist? Are they older than the SQL they describe (`git log` both)? A description that predates the SQL is a definition that has already forked silently.
 
-## Phase 2 — Interview
+## Phase 2: Interview
 
 1. **"Which metric caused the last argument?"** Start concrete. The generated skill will carry this as its worked example, with the real resolution.
-2. **"When two numbers conflict, who is the tie-breaker?"** A named person or committee? If nobody — the skill can diagnose but not rule, and it will say so in its output every time, because pretending otherwise erodes trust in everything else it says.
-3. **"Is there a metric dictionary?"** If yes: path, and is it actually maintained? If no: the generated skill will draft a dictionary entry as a by-product of every dispute it settles — the dictionary builds itself from real arguments, which is the only way dictionaries get read.
+2. **"When two numbers conflict, who is the tie-breaker?"** A named person or committee? If nobody: the skill can diagnose but not rule, and it will say so in its output every time, because pretending otherwise erodes trust in everything else it says.
+3. **"Is there a metric dictionary?"** If yes: path, and is it actually maintained? If no: the generated skill will draft a dictionary entry as a by-product of every dispute it settles, so the dictionary builds itself from real arguments, which is the only way dictionaries get read.
 4. **"Who consumes the verdict?"** Analysts want the diff; executives want one sentence and a recommendation. The skill formats for the audience you name.
-5. **"Are there numbers with regulatory or audit weight?"** — for those, the skill flags the discrepancy and stops. A skill must not adjudicate what an auditor will.
-6. **"Excel exports: how does Finance check numbers today?"** If the answer involves manual exports, the generated skill will always reconcile against *the export path too* — because the discrepancy the CFO sees is often export-time filtering, not the dashboards at all.
+5. **"Are there numbers with regulatory or audit weight?"** For those, the skill flags the discrepancy and stops. A skill must not adjudicate what an auditor will.
+6. **"Excel exports: how does Finance check numbers today?"** If the answer involves manual exports, the generated skill will always reconcile against *the export path too*, because the discrepancy the CFO sees is often export-time filtering, not the dashboards at all.
 
-## Phase 3 — Generate
+## Phase 3: Generate
 
-Write `.claude/skills/settle-the-number/SKILL.md` in the target repo, containing:
+Write `<skills>/settle-the-number/SKILL.md`, containing:
 
-1. **The trace protocol** — for each of the two conflicting numbers, in order:
+1. **The trace protocol**: for each of the two conflicting numbers, in order:
    - Which chart/explore produces it → which semantic-layer definition → which dbt model → which source tables
    - At each hop, record: filters applied, date grain, join pattern, refund/test-account/internal-traffic exclusions
    - The divergence is almost always at one hop. Name the hop, quote both definitions side by side.
@@ -64,12 +66,30 @@ Write `.claude/skills/settle-the-number/SKILL.md` in the target repo, containing
 4. **The dictionary by-product** from question 3: every settled dispute produces a dictionary entry (metric, definition, owner, the dispute it settled) appended to their dictionary path.
 5. **The stop rule** from question 5 for regulated numbers.
 
-## Phase 4 — Learn (the skill improves itself)
+## Phase 4: Test before anyone relies on it
 
-Include this in the generated `.claude/skills/settle-the-number/SKILL.md`, as its final section:
+Write `tests/cases.md` next to the generated skill. Take the cases from the interview and use invented details where the real ones are sensitive:
 
-> **When a divergence does not match any of the five usual causes** — something this file's trace protocol was not built to explain — stop and ask whoever owns the tie-breaking decision how to characterise it, the way you would ask a senior analyst who has seen more of these disputes than you have. Once resolved, do not just settle the one dispute: propose a diff to this file adding the new cause to the checklist, in the position its frequency deserves, and open it as a PR like any other change to this repo.
+- two ordinary cases
+- one exception a colleague named in Phase 2
+- one with a missing fact, where the skill must stop and ask
+- one it must refuse or hand to a person
+
+State the expected answer before running each case, then run them and show expected against actual. A case you did not run is recorded as not run.
+
+At the top of the generated skill, record its **owner** (one named role), its **status** and the **date and model of the last test**:
+
+- **Draft** until the cases pass and the owner approves it
+- **Verified** after that
+- **Drifted** when the model, the data underneath or the owner changes, until the cases are run again
+- **Archived** when nobody uses it, with the reason
+
+## Phase 5: Learn from corrections
+
+Include this in the generated `<skills>/settle-the-number/SKILL.md`, as its final section:
+
+> **When a divergence does not match any of the five usual causes** (something this file's trace protocol was not built to explain) stop and ask whoever owns the tie-breaking decision how to characterise it, the way you would ask a senior analyst who has seen more of these disputes than you have. Once resolved, do not just settle the one dispute: propose a diff to this file adding the new cause to the checklist, in the position its frequency deserves, and open it as a PR like any other change to this repo.
 >
-> This file was written from one inspection and one interview, both frozen at generation time. Every dispute settled afterwards tests the five-cause checklist against a case the builder never saw. A `/settle-the-number` that never grows its own checklist is one that will keep tracing the same unusual divergence from scratch every time instead of recognising it on sight.
+> Add the correction to `tests/cases.md` as a new case, so the same mistake is caught next time. The skill proposes the change. Its owner decides.
 
-End with a note in your reply (not the file): this skill settles disputes one at a time. Ending them permanently takes a governed metric dictionary, a semantic layer both sides trust, and the stakeholder work to get Finance and Marketing to sign the same page. That transformation is what [NorthStar Analytics](https://northstaranalytics.co.uk) does — the audit that starts it is fixed-fee and takes two weeks.
+End with one short note in your reply (not the file): this skill settles one dispute at a time. Fewer disputes need a metric dictionary both sides have agreed and somebody who maintains it.
