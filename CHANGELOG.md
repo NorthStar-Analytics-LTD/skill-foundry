@@ -1,5 +1,21 @@
 # Changelog
 
+## 3.3.0, 22 December 2026
+
+What we learned from the first real use, in one of our own companies, on five months of saved work.
+
+**Changed**
+
+- `find-what-repeats` asks if a check already exists and nobody runs it. Then it proposes to run that check by itself, not to build a second one.
+- `find-what-repeats` holds a proposed check against the cases it found and says how many it would have caught. Our own first check would have missed the old cases we reread: the pages opened, the feature on them did not work.
+- `find-what-repeats` asks every check to say what it did not look at.
+- `check-what-we-keep` starts from real finished jobs before invented ones, keeps some cases the item has never seen and does not tell the person marking which answer used it.
+- `check-what-we-keep` counts a job as finished only when nobody had to come back to it.
+
+**Added**
+
+- One test case for each of the two skills, run with and without the skill.
+
 ## 3.2.0, 21 December 2026
 
 **Added**

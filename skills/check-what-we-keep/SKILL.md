@@ -24,7 +24,9 @@ Then point out copies that say different things, items with no owner, items with
 
 Test at most three at a time. Start with the ones that touch money, customers or public words, then the ones used most. After a model change, start with the ones that passed on the old model.
 
-If an item has no test cases, write three with invented details: an ordinary one, one that hits the exception and one with a missing fact. Write the expected answer first and ask the owner if it is right.
+If an item has no test cases, look for real finished jobs first: the request as it arrived and the answer the expert stood behind. Take out names and private details. Choose them before you see any result and say how you chose. If there are none, write three with invented details: an ordinary one, one that hits the exception and one with a missing fact. Write the expected answer first and ask the owner if it is right.
+
+Do not test only on the cases that were used to write the item. Keep some it has never seen and show the two results separately.
 
 ## 3. Test with it and without it
 
@@ -39,13 +41,15 @@ Compare against the expected answer:
 | Wrong | Wrong | It does not work. Fix it or replace it with a fixed check |
 | Wrong | Right | It does harm. Stop using it now and tell the owner |
 
+If a person or another assistant judges the answers, do not tell them which one used the item.
+
 One run can be luck. Repeat any case that decides a verdict three times and show all the results.
 
 A safety, legal or money limit stays even if the assistant behaves without it. Tell the owner and let them decide.
 
 ## 4. Compare the cost
 
-Measure one finished job, not one message. Use what the tool reports for tokens or price and the clock for time. Include the time a person spends checking and correcting. If you cannot measure something, write "not measured".
+Measure one finished job, not one message. Use what the tool reports for tokens or price and the clock for time. Include the time a person spends checking and correcting. A job is finished when nobody had to come back to it. If it was reopened, add that work to the same job. If you cannot measure something, write "not measured".
 
 Compare only when the quality is the same. A cheaper answer that needs more fixing is not cheaper. Then try the same cases on a simpler model. If it passes all of them, propose it for that job only.
 

@@ -44,7 +44,12 @@ Read the rules, checklists and skills the team already has. This changes the ans
 | No rule covers it | The smallest item in step 5 |
 | A rule covers it and nobody loads or sees it | Move the rule to where the work happens |
 | A rule covers it and it still happens | A check that runs each time. Do not write the rule again |
+| A check exists and somebody has to remember it | Run the same check by itself at the step where the mistake appears. Do not build a second one |
 | Two rules disagree | Ask the owner which one stands |
+
+Hold the check against the cases you found before you propose it. How many would it have caught? A check that opens a page misses a delete button that does not delete. Say the number, even if it is none.
+
+A check must also say what it did not look at. "All ten pages open" does not mean the new button works. If the message stops at the good news, people read it as finished.
 
 ## 5. Propose the smallest thing that works
 
@@ -67,7 +72,7 @@ Order them by how often they happen and what each one costs people. For each giv
 - **What exists today** and why it did not stop it.
 - **Proposal:** one thing, and who should own it.
 - **When it would be wrong:** one situation where it should not apply.
-- **How you will know:** what to count again in four weeks. Give today's number.
+- **How you will know:** what to count again in four weeks. Give today's number and how much work it came from, because a quiet month lowers the count by itself.
 
 Then list in one line each what you saw only once and did not propose. Say what the record cannot show, such as problems people never typed.
 

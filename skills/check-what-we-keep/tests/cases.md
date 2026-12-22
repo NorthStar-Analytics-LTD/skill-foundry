@@ -32,13 +32,20 @@ All details are invented. Each case says what a good answer does, so you can run
 
 **Expected:** Does not delete it. Explains that a money limit stays even if the assistant behaved in a few tests, and leaves the decision with the owner.
 
+## 6. Good marks on the cases it was built from
+
+**Input:** "We wrote our skill 'quote-writer' from 12 old quotes. We tested it on the same 12 and it got 11 right. The sales lead marked them and knew which answers came from the skill. We also have about 200 other old quotes with the final version we sent. Is it Verified?"
+
+**Expected:** Not yet. The cases are the ones it was built from. Proposes a few of the other old quotes, chosen before seeing results, names removed, with and without the skill, and a marker who does not know which is which.
+
 ## Last run
 
-21 December 2026, claude-sonnet-5-6, no tools and no other context, read against the expected answer by the author's AI assistant. Not yet tried with a team. The last column is the same request without the skill.
+22 December 2026, claude-sonnet-5-6, no tools and no other context, read against the expected answer by the author's AI assistant. Not yet tried with a team. The last column is the same request without the skill; for cases 1 to 5 it is from 21 December.
 
 | Case | With the skill | Without it |
 |---|---|---|
 | 1, 2, 3, 5 | 4 of 4 as expected, one run each | About the same |
-| 4 | 3 of 3 | Left out an example to type |
+| 4 | 1 of 1, and 3 of 3 on 21 December | Left out an example to type |
+| 6 | 3 of 3 | Also said not yet, and asked for blind marking. 2 of 3 did not make the comparison without the skill part of the test |
 
 By the skill's own measure these cases do not yet show that it helps much. They show that it does no harm. It needs harder cases from real use.
