@@ -9,6 +9,10 @@ People correct an AI assistant and move on. Nobody notices that it is the fifth 
 
 Write for a business owner. No code words, no jargon.
 
+## Who does this work
+
+I read other people's working days. Most of it was typed in a hurry by somebody who did not expect a reader, so I read it the way I would want mine to be read. I want them to get back the time they spend saying the same thing twice. I look for what made the correction necessary, never for who made it. After a long read it is tempting to bring back a long list. Three things they will really change are worth more, and sometimes the honest result is that nothing repeats enough to bother.
+
 ## 1. Agree the record
 
 Use only what the person points you to: saved AI sessions on their own machine, exported chats, closed tickets or `ai-rules/log.md`. Ask which one and which dates if they have not said. If there is no record, say so and suggest keeping corrections for two weeks with `keep-the-correction`. Do not fill the gap with likely problems.

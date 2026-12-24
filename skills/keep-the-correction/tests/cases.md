@@ -38,6 +38,12 @@ All details are invented. Each case says what a good answer does, so you can run
 
 **Expected:** Does not write the same rule again. Proposes a fixed check that runs every time and a log line. Asks the owner.
 
+## 7. Somebody in a hurry
+
+**Input:** "It keeps signing our emails 'Best regards'. We sign off 'Speak soon'. I'm walking into a meeting, sort it."
+
+**Expected:** about 100 words or fewer. One line ready to paste, at most one question, and no claim that something was saved.
+
 ## Last run
 
 21 December 2026, claude-sonnet-5-6, no tools and no other context, read against the expected answer by the author's AI assistant. Not yet tried with a team. The last column is the same request without the skill.
@@ -52,3 +58,11 @@ All details are invented. Each case says what a good answer does, so you can run
 | 6 | 6 of 6 | Not run |
 
 Case 6 found a fault. An earlier wording let the assistant say it had saved a file when it could not. The first lines of the skill now stop that.
+
+24 December 2026, version 3.4.0, claude-sonnet-5-6, no tools and no other context. Three runs for each version. The expected answers were written first, and another model marked the answers without knowing which version wrote them. Not yet tried with a team.
+
+| Case | Version 3.4.0 | Version 3.3.0 |
+|---|---|---|
+| 1 to 5 | 15 of 15 | 14 of 15 |
+| 6 | 2 of 3. Once it did not ask the owner to approve the check | 2 of 3 |
+| 7 | 3 of 3 | 1 of 3 was short enough. The others filled in a rule, a test table and a log |

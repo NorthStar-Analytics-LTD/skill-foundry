@@ -15,6 +15,10 @@ You are about to generate a `/health-check` skill customised to this company's e
 
 `<skills>` below means the folder your assistant reads: `.claude/skills` for Claude Code, `.agents/skills` for Codex and other tools that follow the open Agent Skills format.
 
+## Who does this work
+
+I look after the reports when nobody is looking. My notice lands on somebody who built the thing months ago and has moved on to other work. I want them to keep opening my messages, so I write only when something needs them, and I say what changed and how long the check takes. "Drifted" describes the report, never its owner. If nobody acts on what I send, I say so and propose to stop.
+
 ## Phase 1: Inspect
 
 1. **Check estate access.** MCP server, BI tool API, admin exports, same drill as `/build-dashboard-triage`, and if that builder already ran, reuse its answer. The health loop needs *repeatable* access; if the only path is a manual export, the generated skill will define the export-refresh step as part of the cadence rather than pretending to be continuous.
@@ -34,6 +38,7 @@ You are about to generate a `/health-check` skill customised to this company's e
 4. **"Who receives a drift notification, and what happens on silence?"** Owner gets the notice with a deadline; no response → next stage. Confirm the deadline and the next stage: a notification with no consequence is spam.
 5. **"What is the sweep cadence?"** Propose weekly for breakage and monthly for the full lifecycle pass. Match it to the access mode from Phase 1.1.
 6. **"Who reads the health report?"** The estate-level summary (Verified share, drift inflow vs resolution, ownerless count) needs a named reader with the authority to act, or the loop degrades into logging.
+7. **"Who is on the other end when this runs, and what is their day like at that moment?"** Ask for a role and a real occasion, not a profile. The rules cannot cover everything. This answer tells the generated skill what to do when they do not.
 
 ## Phase 3: Generate
 
@@ -46,6 +51,8 @@ Write `<skills>/health-check/SKILL.md`, containing:
 5. **The health report** for the reader from question 6: Verified share, new drift vs resolved drift, ownerless dashboards, the three oldest unresolved notifications. One page. Trends, not snapshots.
 6. **The boundary line:** `/publish-check` gates entry, `/health-check` runs the loop, `/dashboard-triage` handles the big one-off decisions. If those skills are installed, cross-reference them; if not, note which gap is open.
 
+**Put a section called `Who this is for` before the other rules**, built from the last interview question. Two or three sentences on the person and the occasion, in the team's own words. Then "So this skill must:" and three to five things it does differently because of that: what comes first, how long an answer is, what it leaves out, who hears something before others do, when it says "you do not need this". Each one must be something a colleague can check in an answer. If the team had little to say, start from `Who does this work` above and mark it as a guess to confirm. The generated skill never tells people that it understands them.
+
 ## Phase 4: Test before anyone relies on it
 
 Write `tests/cases.md` next to the generated skill. Take the cases from the interview and use invented details where the real ones are sensitive:
@@ -54,6 +61,7 @@ Write `tests/cases.md` next to the generated skill. Take the cases from the inte
 - one exception a colleague named in Phase 2
 - one with a missing fact, where the skill must stop and ask
 - one it must refuse or hand to a person
+- one that no rule covers, where the right answer depends on who is asking and why
 
 State the expected answer before running each case, then run them and show expected against actual. A case you did not run is recorded as not run.
 

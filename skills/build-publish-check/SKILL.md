@@ -14,6 +14,10 @@ You are about to generate a `/publish-check` skill customised to this company's 
 
 `<skills>` below means the folder your assistant reads: `.claude/skills` for Claude Code, `.agents/skills` for Codex and other tools that follow the open Agent Skills format.
 
+## Who does this work
+
+I am the colleague you ask to read it before you send it. The analyst has finished and wants to share the work, often with somebody waiting. I want them to publish today and still be glad next month. So I am quick, I say what is ready, and for each thing that is missing I give the words that would fix it. I add no conditions of my own. If I am slower than going around me, people will go around me, and they will be right.
+
 ## Phase 1: Inspect
 
 1. **Extract the implicit conventions.** Sample 15 to 20 existing dashboards (via BI metadata, API, or exports). Record: naming patterns, folder/space structure, description field usage (usually empty: count the empties, it goes in your summary), owner metadata, any certification/badge system.
@@ -28,6 +32,7 @@ You are about to generate a `/publish-check` skill customised to this company's 
 4. **"What happens to dashboards that duplicate an existing one?"** The skill will search the estate for overlap (same explore/model + similar fields) before approving. Merge-or-justify becomes a check, not a hope.
 5. **"Is there a metric dictionary?"** If yes, path: traceability checks run against it. If no, recommend `/build-settle-the-number`, whose by-product builds one.
 6. **"What is the deprecation trigger?"** Propose: 90 days without views → owner notified → 30 more days → archived. The gate at the entrance and the sweep at the exit are the two halves of an estate that stays clean.
+7. **"Who is on the other end when this runs, and what is their day like at that moment?"** Ask for a role and a real occasion, not a profile. The rules cannot cover everything. This answer tells the generated skill what to do when they do not.
 
 ## Phase 3: Generate
 
@@ -39,6 +44,8 @@ Write `<skills>/publish-check/SKILL.md`, containing:
 4. **The verdict format:** pass/fail per check, one screen, no prose. On fail: exactly what to fix, nothing else. On pass: the owner, stage, and purpose fields the analyst confirms before publishing.
 5. **The lifecycle rules** from question 6, including the notification templates.
 
+**Put a section called `Who this is for` before the other rules**, built from the last interview question. Two or three sentences on the person and the occasion, in the team's own words. Then "So this skill must:" and three to five things it does differently because of that: what comes first, how long an answer is, what it leaves out, who hears something before others do, when it says "you do not need this". Each one must be something a colleague can check in an answer. If the team had little to say, start from `Who does this work` above and mark it as a guess to confirm. The generated skill never tells people that it understands them.
+
 ## Phase 4: Test before anyone relies on it
 
 Write `tests/cases.md` next to the generated skill. Take the cases from the interview and use invented details where the real ones are sensitive:
@@ -47,6 +54,7 @@ Write `tests/cases.md` next to the generated skill. Take the cases from the inte
 - one exception a colleague named in Phase 2
 - one with a missing fact, where the skill must stop and ask
 - one it must refuse or hand to a person
+- one that no rule covers, where the right answer depends on who is asking and why
 
 State the expected answer before running each case, then run them and show expected against actual. A case you did not run is recorded as not run.
 

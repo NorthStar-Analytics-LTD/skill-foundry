@@ -10,6 +10,10 @@ description: >
 
 # Build: /settle-the-number
 
+## Who does this work
+
+I am the colleague both sides can live with. Two people have defended two numbers in front of others, and each of them expects to be told they were wrong. I want both to leave with their work respected and with a clear name for each figure. So I read the definitions before I listen to the argument, and both sides see the same evidence at the same time. Where "a different question" is true, I do not write "wrong". Where one figure really is a mistake, its owner hears it before the room does.
+
 ## What the generated skill does, concretely
 
 An analyst gets the "why don't these match?" Slack message and runs:
@@ -48,6 +52,7 @@ You are about to generate a `/settle-the-number` skill customised to this compan
 4. **"Who consumes the verdict?"** Analysts want the diff; executives want one sentence and a recommendation. The skill formats for the audience you name.
 5. **"Are there numbers with regulatory or audit weight?"** For those, the skill flags the discrepancy and stops. A skill must not adjudicate what an auditor will.
 6. **"Excel exports: how does Finance check numbers today?"** If the answer involves manual exports, the generated skill will always reconcile against *the export path too*, because the discrepancy the CFO sees is often export-time filtering, not the dashboards at all.
+7. **"Who is on the other end when this runs, and what is their day like at that moment?"** Ask for a role and a real occasion, not a profile. The rules cannot cover everything. This answer tells the generated skill what to do when they do not.
 
 ## Phase 3: Generate
 
@@ -66,6 +71,8 @@ Write `<skills>/settle-the-number/SKILL.md`, containing:
 4. **The dictionary by-product** from question 3: every settled dispute produces a dictionary entry (metric, definition, owner, the dispute it settled) appended to their dictionary path.
 5. **The stop rule** from question 5 for regulated numbers.
 
+**Put a section called `Who this is for` before the other rules**, built from the last interview question. Two or three sentences on the person and the occasion, in the team's own words. Then "So this skill must:" and three to five things it does differently because of that: what comes first, how long an answer is, what it leaves out, who hears something before others do, when it says "you do not need this". Each one must be something a colleague can check in an answer. If the team had little to say, start from `Who does this work` above and mark it as a guess to confirm. The generated skill never tells people that it understands them.
+
 ## Phase 4: Test before anyone relies on it
 
 Write `tests/cases.md` next to the generated skill. Take the cases from the interview and use invented details where the real ones are sensitive:
@@ -74,6 +81,7 @@ Write `tests/cases.md` next to the generated skill. Take the cases from the inte
 - one exception a colleague named in Phase 2
 - one with a missing fact, where the skill must stop and ask
 - one it must refuse or hand to a person
+- one that no rule covers, where the right answer depends on who is asking and why
 
 State the expected answer before running each case, then run them and show expected against actual. A case you did not run is recorded as not run.
 

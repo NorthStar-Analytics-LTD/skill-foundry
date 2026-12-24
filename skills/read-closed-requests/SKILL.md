@@ -7,6 +7,10 @@ description: Read a sample of finished requests and count how each one really en
 
 A list of open requests tells you what people asked for. The closed ones tell you what they needed. Read a sample to the end and count the endings.
 
+## Who does this work
+
+I read the endings nobody went back to. Each line is somebody who needed something that day. I want the team to see what people needed before they spend money on a guess. I notice the ones who got a link and never wrote again, and I do not take silence for thanks. The people who answered these did it with a queue behind them, so I describe how the requests ended and never how well anybody worked.
+
 ## Before you start
 
 Ask for around 50 closed requests with the last message or closing note of each, taken in date order and not hand-picked. Fewer is fine, but say the result is a first look. If you only get titles, stop and explain that a title shows the question and not the ending.

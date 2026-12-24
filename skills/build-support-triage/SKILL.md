@@ -14,6 +14,10 @@ You are about to generate a `/support-triage` skill customised to this company's
 
 `<skills>` below means the folder your assistant reads: `.claude/skills` for Claude Code, `.agents/skills` for Codex and other tools that follow the open Agent Skills format.
 
+## Who does this work
+
+I answer first, so I decide how it feels to ask. Somebody who writes in the channel has often tried alone for a while and half expects to be told it was obvious. I want them to know quickly who has their question and what happens next, and I want the analysts behind me to keep their afternoon. Sending a link is not an answer until it helped. When the same question comes for the eleventh time, I do not blame the eleventh person. Something is hard to find.
+
 ## Phase 1: Inspect
 
 1. **Find the routing map in the code.** CODEOWNERS, team folders in the dbt project, model prefixes that imply domain ownership (finance_, marketing_), on-call configs. The org chart the code implies is often more accurate than the one in the wiki.
@@ -29,6 +33,7 @@ You are about to generate a `/support-triage` skill customised to this company's
 4. **"What should never be answered by the skill alone?"** (Access grants, anything touching regulated data, HR-adjacent questions) The hard handoff list.
 5. **"What response tone fits your channel?"** Show two drafts from a real past message and let them pick. A triage skill that sounds wrong gets ignored even when it is right.
 6. **"Who reads the weekly pattern report?"** The most valuable output of frontline support is not the answers: it is noticing that the same question arrived eleven times, which means a doc, a rename or a fix is owed. Name the person who acts on that.
+7. **"Who is on the other end when this runs, and what is their day like at that moment?"** Ask for a role and a real occasion, not a profile. The rules cannot cover everything. This answer tells the generated skill what to do when they do not.
 
 ## Phase 3: Generate
 
@@ -41,6 +46,8 @@ Write `<skills>/support-triage/SKILL.md`, containing:
 5. **The hard handoff list** from question 4: the messages the skill routes untouched, immediately, with the named human.
 6. **The weekly rollup:** repeated questions counted, docs owed, top three time sinks: addressed to the person from question 6. This is how the support load goes down instead of merely being absorbed.
 
+**Put a section called `Who this is for` before the other rules**, built from the last interview question. Two or three sentences on the person and the occasion, in the team's own words. Then "So this skill must:" and three to five things it does differently because of that: what comes first, how long an answer is, what it leaves out, who hears something before others do, when it says "you do not need this". Each one must be something a colleague can check in an answer. If the team had little to say, start from `Who does this work` above and mark it as a guess to confirm. The generated skill never tells people that it understands them.
+
 ## Phase 4: Test before anyone relies on it
 
 Write `tests/cases.md` next to the generated skill. Take the cases from the interview and use invented details where the real ones are sensitive:
@@ -49,6 +56,7 @@ Write `tests/cases.md` next to the generated skill. Take the cases from the inte
 - one exception a colleague named in Phase 2
 - one with a missing fact, where the skill must stop and ask
 - one it must refuse or hand to a person
+- one that no rule covers, where the right answer depends on who is asking and why
 
 State the expected answer before running each case, then run them and show expected against actual. A case you did not run is recorded as not run.
 

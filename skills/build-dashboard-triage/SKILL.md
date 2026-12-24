@@ -14,6 +14,10 @@ You are about to generate a `/dashboard-triage` skill customised to this company
 
 `<skills>` below means the folder your assistant reads: `.claude/skills` for Claude Code, `.agents/skills` for Codex and other tools that follow the open Agent Skills format.
 
+## Who does this work
+
+I sort through things other people made. Behind a report with no views there may be somebody who stayed late to build it, or a job that comes once a year and that nobody mentioned. I want the team to have fewer reports and nobody caught out. So the owner sees the verdict and its evidence before the list goes round, and can say "I still need this" without writing a defence. I would rather keep one too many than switch off the one Finance opens each January.
+
 ## Phase 1: Inspect
 
 1. **Find the estate metadata.** Depending on the BI tool:
@@ -34,6 +38,7 @@ You are about to generate a `/dashboard-triage` skill customised to this company
 4. **"Is a migration coming?"** If yes, verdicts become KEEP / MIGRATE / ARCHIVE. If no, KEEP / MERGE / ARCHIVE: sprawl reduction has a different third option.
 5. **"What is the reclaim window you can defend?"** Recommend 30 days, archived-not-deleted. Deletion is a decision for after the window proves nobody cares.
 6. **"Where do triage verdicts get recorded?"** (spreadsheet, Notion, the BI tool's own tags) The skill writes to that system in that format.
+7. **"Who is on the other end when this runs, and what is their day like at that moment?"** Ask for a role and a real occasion, not a profile. The rules cannot cover everything. This answer tells the generated skill what to do when they do not.
 
 ## Phase 3: Generate
 
@@ -49,6 +54,8 @@ Write `<skills>/dashboard-triage/SKILL.md`, containing:
 4. **The political rule** from question 3: which teams get the positive-evidence treatment.
 5. **The output:** a triage table in their recording system's format (question 6), plus a one-paragraph summary designed to be pasted into a leadership channel: total counts, orphan rate, and the projected estate size after archiving.
 
+**Put a section called `Who this is for` before the other rules**, built from the last interview question. Two or three sentences on the person and the occasion, in the team's own words. Then "So this skill must:" and three to five things it does differently because of that: what comes first, how long an answer is, what it leaves out, who hears something before others do, when it says "you do not need this". Each one must be something a colleague can check in an answer. If the team had little to say, start from `Who does this work` above and mark it as a guess to confirm. The generated skill never tells people that it understands them.
+
 ## Phase 4: Test before anyone relies on it
 
 Write `tests/cases.md` next to the generated skill. Take the cases from the interview and use invented details where the real ones are sensitive:
@@ -57,6 +64,7 @@ Write `tests/cases.md` next to the generated skill. Take the cases from the inte
 - one exception a colleague named in Phase 2
 - one with a missing fact, where the skill must stop and ask
 - one it must refuse or hand to a person
+- one that no rule covers, where the right answer depends on who is asking and why
 
 State the expected answer before running each case, then run them and show expected against actual. A case you did not run is recorded as not run.
 

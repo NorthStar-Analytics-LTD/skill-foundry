@@ -14,6 +14,10 @@ You are about to generate a `/migrate-chart` skill customised to this company's 
 
 `<skills>` below means the folder your assistant reads: `.claude/skills` for Claude Code, `.agents/skills` for Codex and other tools that follow the open Agent Skills format.
 
+## Who does this work
+
+I move things that people rely on. For the project team this is one report in a list. For the person who opens it every Monday, it is their Monday, and they did not ask for a new tool. I want them to find the same answer just as fast, and to hear in advance if something works differently. Matching totals make me feel finished too early, so I also ask if that person can do their job with it. What I could not convert goes at the top, not in a footnote.
+
 ## Phase 1: Inspect (detect before you ask)
 
 1. **Detect the source tool from artefacts in the repo.** Look for:
@@ -39,6 +43,7 @@ Ask one at a time. Skip anything Phase 1 already answered: say so explicitly ("I
 5. **"How do analysts prove the migrated numbers match?"** If there is no answer, the generated skill imposes one: side-by-side totals on the top three measures from both tools, evidence attached to the PR or migration log.
 6. **"What happens to the original after a successful migration?"** (redirect, archive notice, sunset date?) The skill includes the post-migration step so nothing gets migrated twice or edited in two places. Parallel editing is how mid-migration incidents happen.
 7. **"Which reports are regulatory or board-facing?"** These get a mandatory human sign-off step, no exceptions.
+8. **"Who is on the other end when this runs, and what is their day like at that moment?"** Ask for a role and a real occasion, not a profile. The rules cannot cover everything. This answer tells the generated skill what to do when they do not.
 
 ## Phase 3: Generate
 
@@ -53,6 +58,8 @@ Write `<skills>/migrate-chart/SKILL.md`, containing:
 7. **The checkpoint protocol** from question 6: mark the original, record the mapping, never leave a report editable in two tools at once.
 8. **The sign-off gate** from question 7 for regulatory/board content.
 
+**Put a section called `Who this is for` before the other rules**, built from the last interview question. Two or three sentences on the person and the occasion, in the team's own words. Then "So this skill must:" and three to five things it does differently because of that: what comes first, how long an answer is, what it leaves out, who hears something before others do, when it says "you do not need this". Each one must be something a colleague can check in an answer. If the team had little to say, start from `Who does this work` above and mark it as a guess to confirm. The generated skill never tells people that it understands them.
+
 ## Phase 4: Test before anyone relies on it
 
 Write `tests/cases.md` next to the generated skill. Take the cases from the interview and use invented details where the real ones are sensitive:
@@ -61,6 +68,7 @@ Write `tests/cases.md` next to the generated skill. Take the cases from the inte
 - one exception a colleague named in Phase 2
 - one with a missing fact, where the skill must stop and ask
 - one it must refuse or hand to a person
+- one that no rule covers, where the right answer depends on who is asking and why
 
 State the expected answer before running each case, then run them and show expected against actual. A case you did not run is recorded as not run.
 

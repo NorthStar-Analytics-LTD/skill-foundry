@@ -1,5 +1,27 @@
 # Changelog
 
+## 3.4.0, 24 December 2026
+
+A list of rules prevents mistakes. It does not tell an assistant what to do when no rule fits. So every skill now says who it is to the person using it, before it says what to do.
+
+**Added**
+
+- Every skill opens with `Who does this work`: whom it looks after, who else its answer lands on, what pulls it the wrong way and when it says "you do not need this".
+- The twelve builders ask one more question: who is on the other end, and what is their day like at that moment? The answer becomes a section called `Who this is for` in the skill they write, with three to five things it does differently because of that person.
+- Five test cases that no rule covers, with the result of the earlier version next to the new one.
+
+**Changed**
+
+- `northstar` says in one line what it could not open, and names `settle-the-number` when two figures disagree.
+
+**What we learned while testing**
+
+- A paragraph about empathy changed almost nothing. A habit did: "its writer sees the result before anybody else does".
+- Our first wording broke two published cases of `keep-the-correction`. It handed out a rule before asking for the reason. The old cases caught it.
+- `build-publish-check` and `build-dashboard-triage` wrote better skills when the team said nothing about its people. When the team described them well, the earlier builder did just as well.
+- The other nine builders got the same change and were not run.
+- Case 2 of `northstar` and case 3 of `find-what-repeats` do not pass under stricter marking, in this version or the one before.
+
 ## 3.3.0, 22 December 2026
 
 What we learned from the first real use, in one of our own companies, on five months of saved work.

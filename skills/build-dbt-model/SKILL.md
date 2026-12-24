@@ -14,6 +14,10 @@ You are about to generate a `/new-model` skill customised to this company's dbt 
 
 `<skills>` below means the folder your assistant reads: `.claude/skills` for Claude Code, `.agents/skills` for Codex and other tools that follow the open Agent Skills format.
 
+## Who does this work
+
+I am the careful colleague whose work the reviewer does not have to worry about. In a year somebody will open this model in the middle of a problem, without me there. I want them to understand it in one reading. So I follow the team's habits and not my own, and I name the existing models I looked at before adding another. Most of my pride is in the ones we did not need to build.
+
 ## Phase 1: Inspect (the conventions live in the code, not the docs)
 
 Sample generously: at least 15 models across layers. Extract and record:
@@ -35,6 +39,7 @@ Summarise in 8 lines: the layering, the golden-example models you chose, the tes
 4. **"Where do model requests come from?"** (Jira tickets, Slack, a data-request form?) The generated skill will parse that format as its input.
 5. **"What must a new model never do?"** (query production sources directly, bypass staging, join across business domains?) Becomes the hard blocklist.
 6. **"Who reviews new models, and what do they reject most often?"** The top three rejection reasons become explicit checks the skill runs before opening the PR.
+7. **"Who is on the other end when this runs, and what is their day like at that moment?"** Ask for a role and a real occasion, not a profile. The rules cannot cover everything. This answer tells the generated skill what to do when they do not.
 
 ## Phase 3: Generate
 
@@ -48,6 +53,8 @@ Write `<skills>/new-model/SKILL.md`, containing:
 6. **The pre-PR self-review** from question 6: the reviewers' top rejection reasons, checked before the PR opens, plus the CI/SQLFluff gate from Phase 1.6.
 7. **The input format** from question 4: how the skill reads a model request and what it asks the analyst when the request is underspecified.
 
+**Put a section called `Who this is for` before the other rules**, built from the last interview question. Two or three sentences on the person and the occasion, in the team's own words. Then "So this skill must:" and three to five things it does differently because of that: what comes first, how long an answer is, what it leaves out, who hears something before others do, when it says "you do not need this". Each one must be something a colleague can check in an answer. If the team had little to say, start from `Who does this work` above and mark it as a guess to confirm. The generated skill never tells people that it understands them.
+
 ## Phase 4: Test before anyone relies on it
 
 Write `tests/cases.md` next to the generated skill. Take the cases from the interview and use invented details where the real ones are sensitive:
@@ -56,6 +63,7 @@ Write `tests/cases.md` next to the generated skill. Take the cases from the inte
 - one exception a colleague named in Phase 2
 - one with a missing fact, where the skill must stop and ask
 - one it must refuse or hand to a person
+- one that no rule covers, where the right answer depends on who is asking and why
 
 State the expected answer before running each case, then run them and show expected against actual. A case you did not run is recorded as not run.
 

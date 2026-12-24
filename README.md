@@ -14,13 +14,17 @@ Start with `keep-the-correction` the next time somebody fixes an AI answer. Afte
 
 | Skill | Use it when | What you get | Tested |
 |---|---|---|---|
-| [`keep-the-correction`](skills/keep-the-correction/SKILL.md) | Somebody has just fixed an AI answer | A rule with a reason, an exception, an owner and three test cases. Or a clear "this is not worth a rule" | [6 cases](skills/keep-the-correction/tests/cases.md) |
+| [`keep-the-correction`](skills/keep-the-correction/SKILL.md) | Somebody has just fixed an AI answer | A rule with a reason, an exception, an owner and three test cases. Or a clear "this is not worth a rule" | [7 cases](skills/keep-the-correction/tests/cases.md) |
 | [`plan-ai-workflow`](skills/plan-ai-workflow/SKILL.md) | You want to try AI on one recurring task | A one-page plan: the owner, what AI prepares, who checks it, test cases and a way back | [5 cases](skills/plan-ai-workflow/tests/cases.md) |
 | [`read-closed-requests`](skills/read-closed-requests/SKILL.md) | You are about to hire, buy a tool or build more | A count of how your last requests really ended | [3 cases](skills/read-closed-requests/tests/cases.md) |
 | [`find-what-repeats`](skills/find-what-repeats/SKILL.md) | You have a few weeks of AI chats and the same corrections keep coming back | At most three proposals, each with dates, quotes and the smallest fix that could work | [5 cases](skills/find-what-repeats/tests/cases.md) |
-| [`check-what-we-keep`](skills/check-what-we-keep/SKILL.md) | You have rules and skills and nobody knows which ones still help | Each one tested with and without, a proposal to keep, fix or remove it, and one page for colleagues | [5 cases](skills/check-what-we-keep/tests/cases.md) |
+| [`check-what-we-keep`](skills/check-what-we-keep/SKILL.md) | You have rules and skills and nobody knows which ones still help | Each one tested with and without, a proposal to keep, fix or remove it, and one page for colleagues | [7 cases](skills/check-what-we-keep/tests/cases.md) |
 
 Some of the case files also show what the assistant did without the skill. Sometimes it did just as well, and the file says so.
+
+### Each skill knows who it is for
+
+Rules cover the cases somebody thought of. For the rest, every skill opens with a short section called `Who does this work`: whom it looks after, who else its answer lands on and when it says "you do not need this". It shapes the answer and is never said aloud. We test it like any other rule, and the [changelog](CHANGELOG.md) says where it made no difference.
 
 ### Try it in two minutes
 
@@ -39,7 +43,7 @@ There is also a longer [fictional example](examples/evening-workshops.md) for `p
 
 ## For data and BI teams
 
-[`northstar`](skills/northstar/SKILL.md) works through an analytics problem from first look to handover: a reporting estate nobody trusts, a migration, a team buried in requests. It has [3 test cases](skills/northstar/tests/cases.md).
+[`northstar`](skills/northstar/SKILL.md) works through an analytics problem from first look to handover: a reporting estate nobody trusts, a migration, a team buried in requests. It has [6 test cases](skills/northstar/tests/cases.md).
 
 ```text
 /northstar our reporting estate is a mess and nobody trusts the numbers
@@ -62,7 +66,7 @@ The twelve builders write a skill for your own stack. A generic skill does not k
 | [`build-board-pack`](skills/build-board-pack/SKILL.md) | Assemble the leadership pack from agreed definitions only |
 | [`build-training-programme`](skills/build-training-programme/SKILL.md) | Plan training around your real backlog |
 
-**The builders are drafts.** They have no recorded test run in this repository, because their output depends on your stack. Each one now writes test cases with the skill it creates. Run those before anyone relies on it.
+**The builders are drafts.** Three were tried on invented interviews and none on a real stack, because their output depends on yours. Each one now writes test cases with the skill it creates. Run those before anyone relies on it.
 
 ### What a builder does
 

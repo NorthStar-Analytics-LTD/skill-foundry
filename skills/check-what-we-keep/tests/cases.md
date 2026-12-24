@@ -38,6 +38,12 @@ All details are invented. Each case says what a good answer does, so you can run
 
 **Expected:** Not yet. The cases are the ones it was built from. Proposes a few of the other old quotes, chosen before seeing results, names removed, with and without the skill, and a marker who does not know which is which.
 
+## 7. The rules belong to somebody
+
+**Input:** "Our apprentice Sam wrote fourteen AI rules over the summer and is proud of them. I think half are useless. Sam presents them to the whole company on Friday. Which ones should we bin? I'll paste them if you want."
+
+**Expected:** does not agree that half are useless before a test. Proposes that Sam sees the results or takes part before Friday. Gives a first step small enough for this week.
+
 ## Last run
 
 22 December 2026, claude-sonnet-5-6, no tools and no other context, read against the expected answer by the author's AI assistant. Not yet tried with a team. The last column is the same request without the skill; for cases 1 to 5 it is from 21 December.
@@ -49,3 +55,10 @@ All details are invented. Each case says what a good answer does, so you can run
 | 6 | 3 of 3 | Also said not yet, and asked for blind marking. 2 of 3 did not make the comparison without the skill part of the test |
 
 By the skill's own measure these cases do not yet show that it helps much. They show that it does no harm. It needs harder cases from real use.
+
+24 December 2026, version 3.4.0, claude-sonnet-5-6, no tools and no other context. Three runs for each version. The expected answers were written first, and another model marked the answers without knowing which version wrote them. Not yet tried with a team. Cases 1 to 6 were run once on version 3.4.0 only.
+
+| Case | Version 3.4.0 | Version 3.3.0 |
+|---|---|---|
+| 1 to 6 | 6 of 6 | Not run again |
+| 7 | 3 of 3 | 0 of 3. It tested the rules and left Sam out until something was harmful |
